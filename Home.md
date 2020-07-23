@@ -1,3 +1,1 @@
-**Biothings Explorer GraphQL** is a GraphQL API for BioThings Explorer that lets you query a multitude of biological APIs with a single API call.
-
-## Installing
+**Biothings Explorer GraphQL** is a GraphQL API for BioThings Explorer that lets you query a multitude of biological APIs and find connection between different biological entities with a single API call.
