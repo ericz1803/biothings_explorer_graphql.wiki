@@ -67,7 +67,8 @@ query {
 }
 ```
 You can filter these second level (and deeper) queries by `predicates` and `apis` that are called. Both of these arguments are optional and can take a single value or an array of values.  
-Note: both of these arguments take [`enums`](https://graphql.org/learn/schema/#enumeration-types) so they should not have quotes around them. Also, if you are using GraphQL playground, autocomplete will show you which enum values are allowed for that relationship.  
+> Note: both of these arguments take [`enums`](https://graphql.org/learn/schema/#enumeration-types) so they should not have quotes around them. Also, if you are using GraphQL playground, autocomplete will show you which enum values are allowed for that relationship.   
+
 For example, if you only want to know the disease that the `CRCX4` Gene causes using the `SEMMED GENE API`:
 ```GraphQL
 query {
@@ -78,7 +79,66 @@ query {
   }
 }
 ```
+Finally, specify the [scalar fields](https://graphql.org/learn/schema/#scalar-types) which you would like to get. Available fields include `id`, `label`, `api`, `publication`, `source`, and `predicate`. You can specify scalar fields on any level and if they do not exist, will return either an empty string or empty array. 
+> Note: You can use the `Docs` tab on the right side of the GraphQL Playground to get more information about the schema and return types. 
+  
+For example:
+```GraphQL
+query {
+  Gene(ids: "NCBIGene:7852") {
+    id
+    name
+    Disease(predicates: causes, apis: SEMMED_Gene_API) {
+      id
+      label
+      publication
+    }
+  }
+}
+```
+> Note: The deepest level of a query must be all scalar fields.  
 
+Invalid Query:
+```GraphQL
+query {
+  Gene(ids: "NCBIGene:7852") {
+    Disease(predicates: causes, apis: SEMMED_Gene_API) { # invalid query since Disease is not a scalar
+    }
+  }
+}
+```
+Valid Query:
+```GraphQL
+query {
+  Gene(ids: "NCBIGene:7852") {
+    Disease(predicates: causes, apis: SEMMED_Gene_API) {
+      # valid query since id, label, and publication all return scalars
+      id
+      label
+      publication
+    }
+  }
+}
+```
 
+You can also do multilevel queries, although the time taken exponentially increases (not recommended to do more than 2 level queries). For example:
+query {
+  Gene(ids: "NCBIGene:7852") {
+    id
+    label
+    Disease(predicates: related_to, apis: CTD_API) {
+      id
+      label
+      api
+      publication
+      ChemicalSubstance(predicates: treated_by) {
+        id
+        label
+        api
+        publication
+      }
+    }
+  }
+}
 
 ## Executing Queries
