@@ -122,6 +122,7 @@ query {
 ```
 
 You can also do multilevel queries, although the time taken exponentially increases (not recommended to do more than 2 level queries). For example:
+```GraphQL
 query {
   Gene(ids: "NCBIGene:7852") {
     id
@@ -140,5 +141,6 @@ query {
     }
   }
 }
+```
 
 ## Executing Queries
