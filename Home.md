@@ -2,4 +2,3 @@
 
 ## Resources
 * [[Forming and Executing Queries]]
-* [[Customizing the Server]]
