@@ -1,6 +1,7 @@
 # Forming and Executing Queries
 1. [GraphQL Endpoint](#graphql-endpoint)
 2. [Forming Queries](#forming-queries)
+3. [Executing Queries](#executing-queries)
 
 ## GraphQL Endpoint
 The GraphQL API has only a single endpoint for queries.  
@@ -144,3 +145,8 @@ query {
 ```
 
 ## Executing Queries
+It is recommended that you use the GraphQL playground to make queries.  
+
+Visit the links below on alternate ways to query the server using post requests.
+* https://developer.github.com/v4/guides/forming-calls/#communicating-with-graphql
+* https://www.apollographql.com/blog/4-simple-ways-to-call-a-graphql-api-a6807bcdb355/
