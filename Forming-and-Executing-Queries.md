@@ -132,7 +132,7 @@ query {
       label
       api
       publication
-      ChemicalSubstance(predicates: treated_by) {
+      BiologicalProcess(predicates: related_to) {
         id
         label
         api
