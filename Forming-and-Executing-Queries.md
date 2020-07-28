@@ -17,6 +17,7 @@ https://api.bte.ncats.io/graphql
 ## Forming Queries
 Read about the basics of forming GraphQL queries [here](https://graphql.org/learn/queries/).  
 
+### Specify Entities
 To form a query for the Biothings Explorer GraphQL API, first specify an entity that you would like to find relationships for. For example, if you want to find relationships to the `CXCR4` Gene (which has an `NCBIGene` id of `7852`), the first level of the query would be
 ```GraphQL
 query {
@@ -67,6 +68,7 @@ query {
   }
 }
 ```
+### Filtering Results
 You can filter these second level (and deeper) queries by `predicates` and `apis` that are called. Both of these arguments are optional and can take a single value or an array of values.  
 > Note: both of these arguments take [`enums`](https://graphql.org/learn/schema/#enumeration-types) so they should not have quotes around them. Also, if you are using GraphQL playground, autocomplete will show you which enum values are allowed for that relationship.   
 
@@ -80,6 +82,18 @@ query {
   }
 }
 ```
+**(v2.1+)** You can also limit the results per level by using `maxResults` and sort by specifying either `ngd_overall` or `ngd_starred` for the `sortBy` argument. For example:
+```GraphQL
+query {
+  Gene(ids: "NCBIGene:7852") {
+    Disease(sortBy: ngd_overall, maxResults: 25) {
+      # rest of the query
+    }
+  }
+}
+```
+
+### Specifying Scalar Fields
 Finally, specify the [scalar fields](https://graphql.org/learn/schema/#scalar-types) which you would like to get. Available fields include `id`, `label`, `api`, `publication`, `source`, and `predicate`. You can specify scalar fields on any level and if they do not exist, will return either an empty string or empty array. 
 > Note: You can use the `Docs` tab on the right side of the GraphQL Playground to get more information about the schema and return types. 
   
@@ -97,7 +111,9 @@ query {
   }
 }
 ```
-> Note: The deepest level of a query must be all scalar fields.  
+
+### Valid and Invalid Queries
+> Note: For a query to be valid, the deepest level of a query must be all scalar fields.  
 
 Invalid Query:
 ```GraphQL
@@ -122,6 +138,7 @@ query {
 }
 ```
 
+### Multilevel Queries
 You can also do multilevel queries, although the time taken exponentially increases (not recommended to do more than 2 level queries). For example:
 ```GraphQL
 query {
