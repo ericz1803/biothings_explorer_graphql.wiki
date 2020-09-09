@@ -2,3 +2,4 @@
 
 ## Resources
 * [[Forming and Executing Queries]]
+* [Demo Queries](https://graphqlbin.com/v2/pzM9Fn)
